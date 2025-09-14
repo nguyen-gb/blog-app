@@ -92,9 +92,9 @@ export default function Home() {
             Array.from({ length: 4 }).map((_, index) => (
               <PostCardSkeleton key={index} />
             ))}
-          {allPosts.map((post, i) => (
+          {allPosts.map((post) => (
             <PostCard
-              key={i}
+              key={post._id}
               {...post}
               totalLike={post.likes.length}
               totalComment={post.comments.length}

@@ -30,6 +30,7 @@ export default function LoginForm() {
       loginMutation.mutate(body, {
         onSuccess: () => {
           window.location.href = path.home;
+          toast.success("Login successful!");
         },
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
