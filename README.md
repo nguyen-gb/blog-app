@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Post & Comment App
+
+A simple Next.js application for creating, liking, and commenting on posts. Built with React, TypeScript, React Query, and TailwindCSS.
+
+---
+
+## Features
+
+- View post details with author, content, likes, and comments.
+- Like and unlike posts.
+- Write comments and focus input via the comment button.
+- Responsive UI with skeleton loading state.
+
+---
+
+## Prerequisites
+
+- Node.js >= 18.x
+- Yarn or npm
+- MongoDB (local or hosted)
+- Optional: Any API backend if not using mock endpoints
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file at the root of the project and add the following:
+
+```env
+# API endpoint for your Next.js app
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+
+# MongoDB connection URI
+MONGODB_URI=mongodb://localhost:27017/blog_app
+
+# JWT secret for authentication
+JWT_SECRET=zr+vxsd2Beo+LNRnwD0yzhxsiLfHwHv/RfhZ7Hl2ETQ=
+```
+
+**Notes:**
+
+- `NEXT_PUBLIC_API_URL`: Frontend uses this to make API calls. For local development, it points to your local Next.js server.
+- `MONGODB_URI`: MongoDB database connection string. Ensure MongoDB is running locally or replace with your hosted URI.
+- `JWT_SECRET`: Secret key for signing JWT tokens. Keep it safe and do not commit to version control.
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/nguyen-gb/blog-app.git
+cd blog-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+yarn install
+# or
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run the development server:
 
-## Learn More
+```bash
+yarn dev
+# or
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Visit `http://localhost:3000` in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing
 
-## Deploy on Vercel
+We use **Vitest** + **React Testing Library** for component tests.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Run all tests:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+yarn test
+# or
+npm run test
+```
+
+### Tested Features
+
+1. **SignUpForm**
+
+   - Renders all inputs and buttons.
+   - Shows validation errors if fields are empty.
+
+2. **LoginForm**
+
+   - Renders all inputs and buttons.
+   - Shows validation errors for invalid email or short password.
+
+3. **CreatePostModal**
+
+   - Renders textarea and buttons.
+   - Cancel button closes modal.
+   - Post button triggers mutation (mocked in tests).
+
+4. **PostDetailPage**
+
+   - Displays post content, author, likes, and comments.
+   - Like button triggers like mutation.
+   - Comment button focuses the input.
+
+### Running Tests Individually
+
+```bash
+# Run specific test file
+yarn test src/app/sign-up/__tests__/page.test.tsx
+```
+
+---
+
+## Project Structure
+
+```
+/app
+  /sign-up
+    page.tsx
+    __tests__/page.test.tsx
+  /login
+    page.tsx
+    __tests__/page.test.tsx
+/components
+  CreatePostModal.tsx
+  __tests__/CreatePostModal.test.tsx
+  PostDetailSkeleton.tsx
+  ...
+/apis
+  post.api.ts
+/types
+  post.type.ts
+  user.type.ts
+/utils
+  utils.ts
+```
+
+---
+
+## Notes
+
+- All API calls are mocked in tests using Vitest and React Query mocks.
+- For local backend testing, ensure your API server is running and `.env.local` points to the correct endpoint.
+- TailwindCSS classes are used for styling.
