@@ -7,7 +7,7 @@ import Post from "@/models/Post";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: { id: string } }
 ) {
   await dbConnect();
 
@@ -16,7 +16,7 @@ export async function GET(
 
   const user = (req as any).user;
 
-  const { id } = await params;
+  const { id } = await context.params;
   const post = await Post.findById(id)
     .populate("author", "_id fullname")
     .populate("comments.author", "_id fullname")

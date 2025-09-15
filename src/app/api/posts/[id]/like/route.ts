@@ -7,7 +7,7 @@ import Post from "@/models/Post";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: { id: string } }
 ) {
   await dbConnect();
 
@@ -20,7 +20,7 @@ export async function POST(
     return NextResponse.json({ error: "Missing user" }, { status: 400 });
   }
 
-  const { id } = await params;
+  const { id } = await context.params;
   const post = await Post.findById(id);
   if (!post) {
     return NextResponse.json({ error: "Post not found" }, { status: 404 });
