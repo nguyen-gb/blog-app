@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter } from "next/font/google";
 
 import "./globals.css";
@@ -51,8 +52,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
         <Providers>
-          <Header />
-          {children}
+          <Suspense fallback={<div />}>
+            <Header />
+            {children}
+          </Suspense>
         </Providers>
       </body>
     </html>
