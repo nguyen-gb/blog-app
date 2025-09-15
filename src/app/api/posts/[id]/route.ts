@@ -7,7 +7,7 @@ import Post from "@/models/Post";
 
 export async function GET(
   req: NextRequest,
-  context: { params: { id: string } }
+  context: { params: Promise<{ id: string; }> }
 ) {
   await dbConnect();
 
